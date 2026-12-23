@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML / CSS Arcade Hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hub-header">
+      <h1>Arcade Hub</h1>
+      <div class="hub-stats">
+        <span>XP: <strong id="xp-value">0</strong></span>
+        <button id="reset-progress" type="button">Reset</button>
+      </div>
+    </header>
+
+    <main class="hub-layout">
+      <aside class="hub-nav">
+        <button data-module="html" type="button">HTML Basics</button>
+        <button data-module="selectors" type="button">CSS Selectors</button>
+        <button data-module="flexbox" type="button">Flexbox Arena</button>
+      </aside>
+
+      <section id="stage" class="hub-stage">
+        <h2>აირჩიე მოდული დასაწყებად</h2>
+      </section>
+    </main>
+
+    <script src="hub.js" defer></script>
+    <script src="flex-game.js" defer></script>
+  </body>
+</html>

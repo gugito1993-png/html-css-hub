@@ -434,29 +434,36 @@
         <h2>HTML-ის დაკარგული სამყარო</h2>
         <p>გმირს თითოეულ ლოკაციაზე ახალი ცოდნა დააგროვებინე. ჯერ ახსნა, შემდეგ სავარჯიშოები!</p>
         <p class="adventure-progress">გავლილია ${completedCount} / ${locations.length} ლოკაცია</p>
-        <ol class="adventure-map" aria-label="HTML თავგადასავლის ლოკაციები">
-          ${locations.map((location, index) => {
-            const isBoss = index === HTML_LOCATIONS.length;
-            const isComplete = isBoss
-              ? progress.htmlAdventure.bossPassed
-              : progress.htmlAdventure.completedLessons.includes(index);
-            const isUnlocked = isHtmlLocationUnlocked(index);
-            const isCurrent = !isComplete && index === nextLocation;
-            const state = isComplete ? "დასრულებულია" : isUnlocked ? "ხელმისაწვდომია" : "ჩაკეტილია";
-            const symbol = isComplete ? "✓" : !isUnlocked ? "🔒" : isCurrent ? "🧙" : isBoss ? "★" : String(index + 1);
-            return `
-              <li class="adventure-node${isComplete ? " is-complete" : ""}${isCurrent ? " is-current" : ""}${!isUnlocked ? " is-locked" : ""}">
-                <button type="button" data-html-action="open-location" data-location="${index}" aria-label="ლოკაცია ${index + 1}: ${escapeHtml(location.title)} — ${state}" ${isUnlocked ? "" : "disabled"}>
-                  <span class="adventure-node-icon" aria-hidden="true">${symbol}</span>
-                  <span class="adventure-node-copy">
-                    <strong>${escapeHtml(location.title)}</strong>
-                    <small>${escapeHtml(location.summary)}</small>
-                  </span>
-                </button>
-              </li>
-            `;
-          }).join("")}
-        </ol>
+        <div class="adventure-map-scene">
+          <svg class="adventure-trail" viewBox="0 0 300 760" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M150 760 L150 665 L65 665 L65 520 L235 520 L235 375 L75 375 L75 230 L225 230 L225 95 L145 95 L145 0" fill="none" stroke="#34402b" stroke-width="46" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M150 760 L150 665 L65 665 L65 520 L235 520 L235 375 L75 375 L75 230 L225 230 L225 95 L145 95 L145 0" fill="none" stroke="#c4b998" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M150 760 L150 665 L65 665 L65 520 L235 520 L235 375 L75 375 L75 230 L225 230 L225 95 L145 95 L145 0" fill="none" stroke="#e5dcc0" stroke-width="2" stroke-dasharray="8 12" />
+          </svg>
+          <ol class="adventure-map" aria-label="HTML თავგადასავლის ლოკაციები">
+            ${locations.map((location, index) => {
+              const isBoss = index === HTML_LOCATIONS.length;
+              const isComplete = isBoss
+                ? progress.htmlAdventure.bossPassed
+                : progress.htmlAdventure.completedLessons.includes(index);
+              const isUnlocked = isHtmlLocationUnlocked(index);
+              const isCurrent = !isComplete && index === nextLocation;
+              const state = isComplete ? "დასრულებულია" : isUnlocked ? "ხელმისაწვდომია" : "ჩაკეტილია";
+              const symbol = isComplete ? "✓" : !isUnlocked ? "🔒" : isCurrent ? "🧙" : isBoss ? "★" : String(index + 1);
+              return `
+                <li class="adventure-node${isComplete ? " is-complete" : ""}${isCurrent ? " is-current" : ""}${isBoss ? " is-boss" : ""}${!isUnlocked ? " is-locked" : ""}">
+                  <button type="button" data-html-action="open-location" data-location="${index}" aria-label="ლოკაცია ${index + 1}: ${escapeHtml(location.title)} — ${state}" ${isUnlocked ? "" : "disabled"}>
+                    <span class="adventure-node-icon" aria-hidden="true">${symbol}</span>
+                    <span class="adventure-node-copy">
+                      <strong>${escapeHtml(location.title)}</strong>
+                      <small>${escapeHtml(location.summary)}</small>
+                    </span>
+                  </button>
+                </li>
+              `;
+            }).join("")}
+          </ol>
+        </div>
         <p class="adventure-map-hint">შემდეგი ლოკაცია გაიხსნება სავარჯიშოების დასრულების შემდეგ. ბოს-ტესტზე გაქვს შეუზღუდავი ცდები და მინიშნებები.</p>
       </div>
     `;

@@ -1,5 +1,6 @@
 (() => {
   const STORAGE_KEY = "html-css-arcade-progress";
+  const NICKNAME_KEY = "html-css-arcade-nickname";
   const MODULES = {
     html: {
       title: "HTML Basics",
@@ -22,15 +23,22 @@
   const stage = document.querySelector("#stage");
   const xpValue = document.querySelector("#xp-value");
   const resetButton = document.querySelector("#reset-progress");
+  const nicknameForm = document.querySelector("#nickname-form");
+  const nicknameInput = document.querySelector("#nickname-input");
+  const nicknameValue = document.querySelector("#nickname-value");
+  const nicknameFeedback = document.querySelector("#nickname-feedback");
   const navButtons = Array.from(document.querySelectorAll(".hub-nav [data-module]"));
   const progressMessage = document.createElement("p");
   let currentModule = null;
   let storageAvailable = true;
   let progress = loadProgress();
+  let nickname = loadNickname();
 
   progressMessage.setAttribute("role", "status");
   progressMessage.setAttribute("aria-live", "polite");
   stage.append(progressMessage);
+  nicknameInput.value = nickname;
+  nicknameValue.textContent = nickname;
   renderProgress();
 
   function emptyProgress() {
@@ -64,6 +72,16 @@
     }
   }
 
+  function loadNickname() {
+    try {
+      return window.localStorage.getItem(NICKNAME_KEY) || "Player";
+    } catch (error) {
+      storageAvailable = false;
+      console.error("Could not load Arcade Hub nickname.", error);
+      return "Player";
+    }
+  }
+
   function saveProgress() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
@@ -87,7 +105,17 @@
 
     progressMessage.textContent = storageAvailable
       ? ""
-      : "პროგრესის localStorage-ში წაკითხვა ან შენახვა ვერ მოხერხდა; ცვლილებები ამ სესიაში დროებითია.";
+      : "მონაცემების localStorage-ში წაკითხვა ან შენახვა ვერ მოხერხდა; ცვლილებები ამ სესიაში დროებითია.";
+  }
+
+  function escapeHtml(value) {
+    return value.replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    })[character]);
   }
 
   function completeModule(moduleId) {
@@ -104,12 +132,12 @@
     const module = MODULES[moduleId];
     const isComplete = progress.completed.includes(moduleId);
     stage.innerHTML = `
-      <h2>${module.title}</h2>
-      <p>${module.description}</p>
-      <h3>${module.question}</h3>
+      <h2>${escapeHtml(module.title)}</h2>
+      <p>${escapeHtml(module.description)}</p>
+      <h3>${escapeHtml(module.question)}</h3>
       <div class="quiz-options">
         ${module.answers.map((answer, index) => `
-          <button type="button" data-answer="${index}" ${isComplete ? "disabled" : ""}>${answer}</button>
+          <button type="button" data-answer="${index}" ${isComplete ? "disabled" : ""}>${escapeHtml(answer)}</button>
         `).join("")}
       </div>
       <p class="quiz-feedback" role="status" aria-live="polite">
@@ -150,6 +178,30 @@
 
   navButtons.forEach((button) => {
     button.addEventListener("click", () => selectModule(button.dataset.module));
+  });
+
+  nicknameForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nextNickname = nicknameInput.value.trim();
+    const nicknameLength = Array.from(nextNickname).length;
+
+    if (nicknameLength < 2 || nicknameLength > 20 || /[\u0000-\u001f\u007f]/.test(nextNickname)) {
+      nicknameFeedback.textContent = "Nickname უნდა იყოს 2-20 სიმბოლო და არ უნდა შეიცავდეს საკონტროლო ნიშნებს.";
+      return;
+    }
+
+    try {
+      window.localStorage.setItem(NICKNAME_KEY, nextNickname);
+      nickname = nextNickname;
+      nicknameValue.textContent = nickname;
+      nicknameInput.value = nickname;
+      nicknameFeedback.textContent = "Nickname შენახულია.";
+    } catch (error) {
+      storageAvailable = false;
+      console.error("Could not save Arcade Hub nickname.", error);
+      nicknameFeedback.textContent = "Nickname-ის შენახვა ვერ მოხერხდა.";
+      renderProgress();
+    }
   });
 
   stage.addEventListener("click", (event) => {

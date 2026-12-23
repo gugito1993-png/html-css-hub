@@ -9,9 +9,18 @@
   <body>
     <header class="hub-header">
       <h1>Arcade Hub</h1>
-      <div class="hub-stats">
-        <span>XP: <strong id="xp-value">0</strong></span>
-        <button id="reset-progress" type="button">Reset</button>
+      <div class="hub-header-tools">
+        <form id="nickname-form" class="hub-profile">
+          <label for="nickname-input">Nickname</label>
+          <input id="nickname-input" name="nickname" type="text" minlength="2" maxlength="20" autocomplete="nickname" required />
+          <button type="submit">Save</button>
+          <span id="nickname-feedback" role="status" aria-live="polite"></span>
+        </form>
+        <div class="hub-stats">
+          <span>Player: <strong id="nickname-value">Player</strong></span>
+          <span>XP: <strong id="xp-value">0</strong></span>
+          <button id="reset-progress" type="button">Reset</button>
+        </div>
       </div>
     </header>
 

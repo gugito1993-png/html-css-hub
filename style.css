@@ -54,6 +54,56 @@ button {
   color: transparent;
 }
 
+.hub-header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hub-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.hub-profile input {
+  width: 130px;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.hub-profile button {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--accent-bright);
+  background: var(--surface-raised);
+  cursor: pointer;
+}
+
+.hub-profile input:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.hub-profile span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 .hub-stats {
   display: flex;
   align-items: center;
@@ -164,6 +214,29 @@ button {
   letter-spacing: -0.025em;
 }
 
+.hub-stage h3 {
+  margin: 24px 0 14px;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.quiz-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hub-stage .quiz-options button {
+  min-width: 90px;
+  min-height: 50px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 1.05rem;
+}
+
+.quiz-feedback {
+  min-height: 1.7em;
+}
+
 .hub-stage p {
   color: var(--muted);
   line-height: 1.7;
@@ -218,6 +291,19 @@ button:focus-visible {
     flex-direction: column;
     gap: 16px;
     margin-bottom: 20px;
+  }
+
+  .hub-header-tools {
+    justify-content: flex-start;
+  }
+
+  .hub-profile {
+    flex-wrap: wrap;
+  }
+
+  .hub-stats {
+    flex-wrap: wrap;
+    border-radius: 16px;
   }
 
   .hub-layout {

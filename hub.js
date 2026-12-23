@@ -382,6 +382,7 @@
         button.disabled = true;
       });
       feedback.textContent = `სწორია! ${question.explanation}`;
+      stage.querySelector('[data-action="next-question"]').hidden = false;
       return;
     }
 

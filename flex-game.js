@@ -19,6 +19,48 @@
       goal: "ბლოკები ერთ მწკრივში თანაბრად გაანაწილე და კონტეინერის ქვედა კიდესთან გაასწორე.",
       answer: { direction: "row", justify: "space-between", align: "flex-end" },
     },
+    {
+      level: "04 / გამოწვევა",
+      title: "უკუღმა მწკრივი",
+      goal: "ბლოკები მარჯვნიდან მარცხნივ დაალაგე, ჯგუფი ჰორიზონტალურად ცენტრში მოაქციე და ზედა კიდესთან გაასწორე.",
+      answer: { direction: "row-reverse", justify: "center", align: "flex-start" },
+    },
+    {
+      level: "05 / გამოწვევა",
+      title: "ქვემოდან ზემოთ",
+      goal: "ბლოკები ქვემოდან ზემოთ სვეტად დაალაგე, ვერტიკალურად თანაბრად გაანაწილე და მარცხენა კიდესთან გაასწორე.",
+      answer: { direction: "column-reverse", justify: "space-around", align: "flex-start" },
+    },
+    {
+      level: "06 / საშუალო",
+      title: "ჰაეროვანი რიგი",
+      goal: "ბლოკები ერთ მწკრივში space-around-ით გაანაწილე და ვერტიკალურად ცენტრში მოაქციე.",
+      answer: { direction: "row", justify: "space-around", align: "center" },
+    },
+    {
+      level: "07 / საშუალო",
+      title: "ქვედა მარჯვენა კუთხე",
+      goal: "ბლოკები სვეტად დაალაგე; ჯგუფი ქვედა და მარჯვენა კიდეებთან მიიტანე.",
+      answer: { direction: "column", justify: "flex-end", align: "flex-end" },
+    },
+    {
+      level: "08 / გამოწვევა",
+      title: "საპირისპირო განაწილება",
+      goal: "ბლოკები მარჯვნიდან მარცხნივ გაუშვი, თანაბრად გაანაწილე და ვერტიკალურად ცენტრში მოაქციე.",
+      answer: { direction: "row-reverse", justify: "space-between", align: "center" },
+    },
+    {
+      level: "09 / გამოწვევა",
+      title: "მარჯვენა სვეტი",
+      goal: "ბლოკები ქვემოდან ზემოთ სვეტად დაალაგე, ვერტიკალურად ცენტრში მოაქციე და მარჯვენა კიდესთან გაასწორე.",
+      answer: { direction: "column-reverse", justify: "center", align: "flex-end" },
+    },
+    {
+      level: "10 / ფინალი",
+      title: "სრული გაწელვა",
+      goal: "ბლოკები ერთ მწკრივში ჰორიზონტალურად ცენტრში მოაქციე და ვერტიკალურად გაწელე.",
+      answer: { direction: "row", justify: "center", align: "stretch" },
+    },
   ];
 
   window.addEventListener("arcade:flexbox-start", startGame);

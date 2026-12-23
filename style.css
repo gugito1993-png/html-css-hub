@@ -237,6 +237,20 @@ button {
   min-height: 1.7em;
 }
 
+.quiz-progress {
+  display: inline-block;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  color: var(--cyan) !important;
+  background: rgba(16, 20, 38, 0.62);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.quiz-next {
+  margin-top: 6px;
+}
+
 .hub-stage p {
   color: var(--muted);
   line-height: 1.7;

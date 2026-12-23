@@ -5,16 +5,158 @@
     html: {
       title: "HTML Basics",
       description: "HTML-ით ვქმნით ვებგვერდის სტრუქტურას. აირჩიე სწორი პასუხი:",
-      question: "რომელი ტეგი აღნიშნავს მთავარ სათაურს?",
-      answers: ["<h1>", "<head>", "<title>"],
-      correctAnswer: 0,
+      questions: [
+        {
+          prompt: "რომელი ტეგი აღნიშნავს გვერდის მთავარ სათაურს?",
+          answers: ["<h1>", "<head>", "<title>"],
+          correctAnswer: 0,
+          hint: "<h1> სათაურის ტეგია; <head> მეტამონაცემებისთვის გამოიყენება.",
+          explanation: "<h1> გვერდის მთავარი, ყველაზე მაღალი დონის სათაურია.",
+        },
+        {
+          prompt: "რომელი ელემენტის შიგთავსი ჩანს ვებგვერდის მთავარ ნაწილში?",
+          answers: ["<head>", "<body>", "<meta>"],
+          correctAnswer: 1,
+          hint: "იფიქრე HTML დოკუმენტის იმ ნაწილზე, სადაც გვერდის შიგთავსია.",
+          explanation: "<body> შეიცავს გვერდზე ნაჩვენებ ძირითად შიგთავსს.",
+        },
+        {
+          prompt: "რომელი ატრიბუტი უთითებს ბმულის მისამართს?",
+          answers: ["src", "href", "alt"],
+          correctAnswer: 1,
+          hint: "ამ ატრიბუტს <a> ელემენტზე ვწერთ.",
+          explanation: "<a href=\"...\"> ელემენტი href-ით განსაზღვრავს ბმულის დანიშნულებას.",
+        },
+        {
+          prompt: "რომელი ატრიბუტი აღწერს სურათს ეკრანის წამკითხველისთვის?",
+          answers: ["title", "width", "alt"],
+          correctAnswer: 2,
+          hint: "მისი სახელი alternative text-ს უკავშირდება.",
+          explanation: "alt სურათის ტექსტურ აღწერას იძლევა და ხელმისაწვდომობას აუმჯობესებს.",
+        },
+        {
+          prompt: "რომელი ელემენტი ქმნის დალაგებულობის გარეშე ჩამონათვალს?",
+          answers: ["<ol>", "<ul>", "<li>"],
+          correctAnswer: 1,
+          hint: "<li> ერთ პუნქტს აღნიშნავს; მოძებნე სიის კონტეინერი.",
+          explanation: "<ul> ქმნის დალაგებულობის გარეშე სიას, ხოლო <li> — მის პუნქტს.",
+        },
+        {
+          prompt: "რომელი ტეგი გამოიყენება ჩვეულებრივი აბზაცისთვის?",
+          answers: ["<p>", "<span>", "<br>"],
+          correctAnswer: 0,
+          hint: "ტეგის სახელი ინგლისურ სიტყვას paragraph უკავშირდება.",
+          explanation: "<p> ელემენტი ტექსტურ აბზაცს აღნიშნავს.",
+        },
+        {
+          prompt: "რომელი ელემენტია სწორი არჩევანი ღილაკისთვის?",
+          answers: ["<link>", "<button>", "<label>"],
+          correctAnswer: 1,
+          hint: "ელემენტის სახელიც მის დანიშნულებას გეუბნება.",
+          explanation: "<button> ინტერაქტიულ ღილაკს ქმნის; type ატრიბუტით მისი ქცევის დაზუსტება შეიძლება.",
+        },
+        {
+          prompt: "რომელი სემანტიკური ელემენტი აერთიანებს საიტის ნავიგაციის ბმულებს?",
+          answers: ["<nav>", "<footer>", "<aside>"],
+          correctAnswer: 0,
+          hint: "მისი სახელი navigation-ის შემოკლებაა.",
+          explanation: "<nav> ნავიგაციისთვის განკუთვნილ ბმულებს აერთიანებს.",
+        },
+        {
+          prompt: "რა არის HTML5 დოკუმენტის სწორი doctype დეკლარაცია?",
+          answers: ["<html5>", "<!doctype html>", "<doctype>"],
+          correctAnswer: 1,
+          hint: "დეკლარაცია დოკუმენტის დასაწყისში იწერება და ! ნიშნით იწყება.",
+          explanation: "<!doctype html> ბრაუზერს ეუბნება, რომ დოკუმენტი თანამედროვე HTML რეჟიმში დაამუშაოს.",
+        },
+        {
+          prompt: "რომელი კოდი აკავშირებს გარე CSS ფაილს HTML გვერდთან?",
+          answers: [
+            "<link rel=\"stylesheet\" href=\"style.css\">",
+            "<style src=\"style.css\">",
+            "<css href=\"style.css\">",
+          ],
+          correctAnswer: 0,
+          hint: "გარე სტილების ფაილი <head>-ში link ელემენტით ერთდება.",
+          explanation: "<link rel=\"stylesheet\" href=\"...\"> გარე CSS ფაილს აკავშირებს გვერდთან.",
+        },
+      ],
     },
     selectors: {
       title: "CSS Selectors",
       description: "სელექტორი განსაზღვრავს, რომელ ელემენტებს შეეხება CSS წესი.",
-      question: "რომელი სელექტორი ირჩევს class=\"card\" ელემენტებს?",
-      answers: [".card", "#card", "card"],
-      correctAnswer: 0,
+      questions: [
+        {
+          prompt: "რომელი სელექტორი ირჩევს class=\"card\" ელემენტებს?",
+          answers: [".card", "#card", "card"],
+          correctAnswer: 0,
+          hint: "კლასის სელექტორი წერტილით იწყება.",
+          explanation: ".card ირჩევს ყველა ელემენტს, რომელსაც card კლასი აქვს.",
+        },
+        {
+          prompt: "რომელი სელექტორი ირჩევს id=\"menu\" ელემენტს?",
+          answers: [".menu", "#menu", "menu"],
+          correctAnswer: 1,
+          hint: "ID სელექტორი # ნიშნით იწყება.",
+          explanation: "#menu ირჩევს menu ID-ის მქონე ელემენტს.",
+        },
+        {
+          prompt: "რომელი სელექტორი ირჩევს ყველა <p> ელემენტს?",
+          answers: [".p", "#p", "p"],
+          correctAnswer: 2,
+          hint: "ელემენტის სახელის სელექტორს წინ სიმბოლო არ სჭირდება.",
+          explanation: "p ირჩევს ყველა აბზაცის ელემენტს.",
+        },
+        {
+          prompt: "რომელი სელექტორი ირჩევს .nav ელემენტის შიგნით არსებულ ყველა ბმულს?",
+          answers: [".nav a", ".nav > a", "a.nav"],
+          correctAnswer: 0,
+          hint: "შთამომავალი სელექტორი ელემენტებს შორის დაშორებით იწერება.",
+          explanation: ".nav a ირჩევს .nav-ის შიგნით არსებულ ყველა a ელემენტს, არა მხოლოდ პირდაპირ შვილებს.",
+        },
+        {
+          prompt: "რომელი სელექტორი ირჩევს .list-ის მხოლოდ პირდაპირ შვილ <li> ელემენტებს?",
+          answers: [".list li", ".list > li", ".list + li"],
+          correctAnswer: 1,
+          hint: "პირდაპირი შვილის კომბინატორი მეტობის ნიშნით იწერება.",
+          explanation: ".list > li ირჩევს მხოლოდ .list-ის პირდაპირ შვილ li ელემენტებს.",
+        },
+        {
+          prompt: "რომელი სელექტორი მოქმედებს ბმულზე მაუსის მიტანისას?",
+          answers: ["a::hover", "a:hover", "a.hover"],
+          correctAnswer: 1,
+          hint: "მაუსის მდგომარეობა pseudo-class-ია და ერთი ორწერტილით იწერება.",
+          explanation: "a:hover არის pseudo-class, რომელიც ბმულს მაუსის მიტანისას ირჩევს.",
+        },
+        {
+          prompt: "როგორ მივანიჭოთ ერთი CSS წესი ერთდროულად h1-სა და h2-ს?",
+          answers: ["h1, h2", "h1 h2", "h1 + h2"],
+          correctAnswer: 0,
+          hint: "სელექტორების ჯგუფში მათ მძიმე გამოყოფს.",
+          explanation: "h1, h2 ჯგუფური სელექტორია და ორივე ელემენტს ერთ წესს უმოქმედებს.",
+        },
+        {
+          prompt: "რომელი სელექტორი ირჩევს type=\"email\" ატრიბუტის მქონე input-ს?",
+          answers: ["input.email", "input[type=\"email\"]", "input#email"],
+          correctAnswer: 1,
+          hint: "ატრიბუტის სელექტორი კვადრატულ ფრჩხილებში იწერება.",
+          explanation: "input[type=\"email\"] ზუსტად ამ ატრიბუტისა და მნიშვნელობის მქონე input-ს ირჩევს.",
+        },
+        {
+          prompt: "რომელი სელექტორის სპეციფიკურობაა უფრო მაღალი?",
+          answers: [".panel", "#panel", "ორივეს ერთნაირი აქვს"],
+          correctAnswer: 1,
+          hint: "ID-ის სპეციფიკურობა კლასისაზე მაღალია.",
+          explanation: "#panel-ს უფრო მაღალი სპეციფიკურობა აქვს, ვიდრე .panel-ს.",
+        },
+        {
+          prompt: "რომელი სელექტორი ირჩევს მხოლოდ class=\"active\" აბზაცებს?",
+          answers: [".active p", "p .active", "p.active"],
+          correctAnswer: 2,
+          hint: "ელემენტისა და მისი კლასის სელექტორები ერთმანეთის გვერდით იწერება.",
+          explanation: "p.active ირჩევს p ელემენტებს, რომლებსაც active კლასი თავად აქვთ.",
+        },
+      ],
     },
   };
   const MODULE_IDS = ["html", "selectors", "flexbox"];
@@ -30,6 +172,8 @@
   const navButtons = Array.from(document.querySelectorAll(".hub-nav [data-module]"));
   const progressMessage = document.createElement("p");
   let currentModule = null;
+  let currentQuestionIndex = 0;
+  let answeredCurrentQuestion = false;
   let storageAvailable = true;
   let progress = loadProgress();
   let nickname = loadNickname();
@@ -130,19 +274,36 @@
 
   function renderQuiz(moduleId) {
     const module = MODULES[moduleId];
-    const isComplete = progress.completed.includes(moduleId);
+    const question = module.questions[currentQuestionIndex];
+    answeredCurrentQuestion = false;
     stage.innerHTML = `
       <h2>${escapeHtml(module.title)}</h2>
       <p>${escapeHtml(module.description)}</p>
-      <h3>${escapeHtml(module.question)}</h3>
+      <p class="quiz-progress">კითხვა ${currentQuestionIndex + 1} / ${module.questions.length}</p>
+      <h3>${escapeHtml(question.prompt)}</h3>
       <div class="quiz-options">
-        ${module.answers.map((answer, index) => `
-          <button type="button" data-answer="${index}" ${isComplete ? "disabled" : ""}>${escapeHtml(answer)}</button>
+        ${question.answers.map((answer, index) => `
+          <button type="button" data-answer="${index}">${escapeHtml(answer)}</button>
         `).join("")}
       </div>
-      <p class="quiz-feedback" role="status" aria-live="polite">
-        ${isComplete ? `ეს მოდული უკვე დასრულებულია. +${XP_PER_MODULE} XP მიღებულია.` : ""}
-      </p>
+      <p class="quiz-feedback" role="status" aria-live="polite"></p>
+      <button class="quiz-next" type="button" data-action="next-question" hidden>
+        ${currentQuestionIndex === module.questions.length - 1 ? "მოდულის დასრულება" : "შემდეგი კითხვა"}
+      </button>
+    `;
+    stage.append(progressMessage);
+  }
+
+  function renderQuizCompletion(moduleId, wasCompletedBefore, saved) {
+    const status = wasCompletedBefore
+      ? "მოდული თავიდან გაიარე; დამატებითი XP არ გაიცემა."
+      : saved
+        ? `შესანიშნავია! +${XP_PER_MODULE} XP დაემატა.`
+        : `მოდული დასრულდა და XP ამ სესიაში დაემატა, მაგრამ localStorage-ში შენახვა ვერ მოხერხდა.`;
+    stage.innerHTML = `
+      <h2>${escapeHtml(MODULES[moduleId].title)} — დასრულებულია!</h2>
+      <p>${status}</p>
+      <button type="button" data-action="replay-quiz">თავიდან თამაში</button>
     `;
     stage.append(progressMessage);
   }
@@ -206,25 +367,39 @@
 
   stage.addEventListener("click", (event) => {
     const answerButton = event.target.closest("[data-answer]");
-    if (answerButton && stage.contains(answerButton) && currentModule in MODULES) {
-      const module = MODULES[currentModule];
+    if (answerButton && stage.contains(answerButton) && currentModule in MODULES && !answeredCurrentQuestion) {
+      const question = MODULES[currentModule].questions[currentQuestionIndex];
       const feedback = stage.querySelector(".quiz-feedback");
       const answerIndex = Number(answerButton.dataset.answer);
 
-      if (answerIndex !== module.correctAnswer) {
-        feedback.textContent = "ჯერ არა — სცადე კიდევ ერთხელ.";
+      if (answerIndex !== question.correctAnswer) {
+        feedback.textContent = `ჯერ არა. ${question.hint}`;
         return;
       }
 
-      const earnedXp = completeModule(currentModule);
+      answeredCurrentQuestion = true;
       stage.querySelectorAll("[data-answer]").forEach((button) => {
         button.disabled = true;
       });
-      feedback.textContent = earnedXp
-        ? `სწორია! +${XP_PER_MODULE} XP დაემატა.`
-        : storageAvailable
-          ? `სწორია! მოდული უკვე დასრულებული იყო.`
-          : `სწორია! +${XP_PER_MODULE} XP დაემატა, მაგრამ პროგრესის შენახვა ვერ მოხერხდა.`;
+      feedback.textContent = `სწორია! ${question.explanation}`;
+      return;
+    }
+
+    if (event.target.closest('[data-action="next-question"]') && answeredCurrentQuestion) {
+      if (currentQuestionIndex < MODULES[currentModule].questions.length - 1) {
+        currentQuestionIndex += 1;
+        renderQuiz(currentModule);
+      } else {
+        const wasCompletedBefore = progress.completed.includes(currentModule);
+        const saved = completeModule(currentModule);
+        renderQuizCompletion(currentModule, wasCompletedBefore, saved);
+      }
+      return;
+    }
+
+    if (event.target.closest('[data-action="replay-quiz"]')) {
+      currentQuestionIndex = 0;
+      renderQuiz(currentModule);
       return;
     }
 

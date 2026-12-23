@@ -159,6 +159,97 @@
       ],
     },
   };
+  const HTML_LOCATIONS = [
+    {
+      title: "კოდის კარიბჭე",
+      summary: "დოკუმენტის ჩონჩხი",
+      explanation: "HTML დოკუმენტს აქვს ძირითადი ჩონჩხი: doctype მიუთითებს HTML-ის ვერსიას, head ინახავს გვერდის ინფორმაციას, body კი მის ხილულ შიგთავსს.",
+      code: `<!doctype html>
+<html lang="ka">
+  <head>
+    <title>ჩემი გვერდი</title>
+  </head>
+  <body>
+    <h1>გამარჯობა!</h1>
+  </body>
+</html>`,
+      questionIndices: [8, 1],
+    },
+    {
+      title: "ტექსტის ბილიკი",
+      summary: "სათაურები და შიგთავსი",
+      explanation: "სათაურები შიგთავსს იერარქიას აძლევს. p ქმნის აბზაცს, ul და li — ჩამონათვალს, button კი მოქმედების ღილაკს.",
+      code: `<h1>ჩემი თავგადასავალი</h1>
+<p>დღეს HTML-ს ვსწავლობ.</p>
+<ul>
+  <li>ვკითხულობ</li>
+  <li>ვვარჯიშობ</li>
+</ul>
+<button type="button">გაგრძელება</button>`,
+      questionIndices: [0, 5, 4, 6],
+    },
+    {
+      title: "ბმულებისა და სურათების ტყე",
+      summary: "href და alt",
+      explanation: "a ელემენტის href ატრიბუტი მიუთითებს ბმულის მისამართს. img-ის alt ატრიბუტი სურათს ტექსტურად აღწერს მათთვის, ვინც მას ვერ ხედავს.",
+      code: `<a href="https://example.com">მოგზაურობა</a>
+<img src="map.png" alt="ტყის რუკა">`,
+      questionIndices: [2, 3],
+    },
+    {
+      title: "სემანტიკის ხიდი",
+      summary: "ნავიგაცია და სტილები",
+      explanation: "სემანტიკური ელემენტები შიგთავსის დანიშნულებას აღწერს. nav ნავიგაციის ბმულებს აერთიანებს, ხოლო link head-ში გარე CSS ფაილს უკავშირებს.",
+      code: `<head>
+  <link rel="stylesheet" href="style.css">
+</head>
+<nav>
+  <a href="#start">დასაწყისი</a>
+</nav>`,
+      questionIndices: [7, 9],
+    },
+  ];
+  const HTML_BOSS_QUESTIONS = [
+    {
+      prompt: "რომელი რიგი ქმნის სწორ HTML დოკუმენტის დასაწყისს?",
+      answers: ["<body> შემდეგ <!doctype html>", "<!doctype html> შემდეგ <html>", "<head> შემდეგ <html>"],
+      correctAnswer: 1,
+      hint: "დოკუმენტი doctype დეკლარაციით იწყება, შემდეგ მოდის html ელემენტი.",
+      explanation: "სწორი სტრუქტურა doctype-ით იწყება და შემდეგ html ელემენტს ხსნის.",
+    },
+    {
+      prompt: "სად უნდა მოვათავსოთ გვერდზე ხილული სათაური და აბზაცი?",
+      answers: ["<head>-ში", "<body>-ში", "<title>-ში"],
+      correctAnswer: 1,
+      hint: "ხილული შიგთავსი body ელემენტში იწერება.",
+      explanation: "გვერდზე ნაჩვენები სათაურები და აბზაცები body-ს ნაწილია.",
+    },
+    {
+      prompt: "რომელი წყვილი სწორად აკავშირებს ბმულის მისამართსა და სურათის აღწერას?",
+      answers: ["ბმული: alt; სურათი: href", "ბმული: href; სურათი: alt", "ორივესთვის: src"],
+      correctAnswer: 1,
+      hint: "href a ელემენტზე გამოიყენება, alt კი სურათის ტექსტური აღწერაა.",
+      explanation: "ბმულის დანიშნულება href-ით იწერება; img-ის აღწერა — alt-ით.",
+    },
+    {
+      prompt: "რომელი არჩევანი აერთიანებს სიას სემანტიკურად სწორად?",
+      answers: ["<ul><li>პუნქტი</li></ul>", "<p><ul>პუნქტი</ul></p>", "<li><ol>პუნქტი</ol></li>"],
+      correctAnswer: 0,
+      hint: "სიის კონტეინერი li პუნქტებს უნდა შეიცავდეს.",
+      explanation: "ul ან ol სიის კონტეინერია, li კი მისი თითოეული პუნქტი.",
+    },
+    {
+      prompt: "რა არის სწორი გზა CSS ფაილის დასაკავშირებლად და ნავიგაციის აღსანიშნავად?",
+      answers: [
+        "link ელემენტი head-ში; ნავიგაციისთვის nav",
+        "style ელემენტი body-ში; ნავიგაციისთვის footer",
+        "css ელემენტი head-ში; ნავიგაციისთვის aside",
+      ],
+      correctAnswer: 0,
+      hint: "გარე სტილების ფაილს link აკავშირებს; nav ნავიგაციის სემანტიკური ელემენტია.",
+      explanation: "link rel=\"stylesheet\" head-ში CSS-ს უკავშირებს, nav კი ნავიგაციის არეს აღნიშნავს.",
+    },
+  ];
   const MODULE_IDS = ["html", "selectors", "flexbox"];
   const XP_PER_MODULE = 50;
 
@@ -174,6 +265,9 @@
   let currentModule = null;
   let currentQuestionIndex = 0;
   let answeredCurrentQuestion = false;
+  let currentLocation = null;
+  let currentLocationQuestionIndex = 0;
+  let answeredHtmlQuestion = false;
   let storageAvailable = true;
   let progress = loadProgress();
   let nickname = loadNickname();
@@ -186,7 +280,11 @@
   renderProgress();
 
   function emptyProgress() {
-    return { xp: 0, completed: [] };
+    return {
+      xp: 0,
+      completed: [],
+      htmlAdventure: { completedLessons: [], bossPassed: false },
+    };
   }
 
   function loadProgress() {
@@ -195,12 +293,17 @@
       if (!saved) return emptyProgress();
 
       const parsed = JSON.parse(saved);
+      const savedAdventure = parsed && parsed.htmlAdventure;
       if (
         !parsed ||
         !Number.isFinite(parsed.xp) ||
         parsed.xp < 0 ||
         !Array.isArray(parsed.completed) ||
-        parsed.completed.some((id) => !MODULE_IDS.includes(id))
+        parsed.completed.some((id) => !MODULE_IDS.includes(id)) ||
+        (savedAdventure &&
+          (!Array.isArray(savedAdventure.completedLessons) ||
+            savedAdventure.completedLessons.some((index) => !Number.isInteger(index) || index < 0 || index >= HTML_LOCATIONS.length) ||
+            typeof savedAdventure.bossPassed !== "boolean"))
       ) {
         throw new Error("Saved progress has an invalid format.");
       }
@@ -208,6 +311,12 @@
       return {
         xp: parsed.xp,
         completed: Array.from(new Set(parsed.completed)),
+        htmlAdventure: savedAdventure
+          ? {
+              completedLessons: Array.from(new Set(savedAdventure.completedLessons)),
+              bossPassed: savedAdventure.bossPassed,
+            }
+          : { completedLessons: [], bossPassed: false },
       };
     } catch (error) {
       storageAvailable = false;
@@ -294,6 +403,194 @@
     stage.append(progressMessage);
   }
 
+  function getNextHtmlLocation() {
+    let nextLocation = 0;
+    while (
+      nextLocation < HTML_LOCATIONS.length &&
+      progress.htmlAdventure.completedLessons.includes(nextLocation)
+    ) {
+      nextLocation += 1;
+    }
+    return nextLocation;
+  }
+
+  function isHtmlLocationUnlocked(index) {
+    return progress.htmlAdventure.bossPassed || index <= getNextHtmlLocation();
+  }
+
+  function renderHtmlMap() {
+    currentLocation = null;
+    const nextLocation = getNextHtmlLocation();
+    const locations = [
+      ...HTML_LOCATIONS,
+      { title: "დიდი შემაჯამებელი ტესტი", summary: "ბოს-ტესტი · ყველა წინა თემა" },
+    ];
+    const completedCount =
+      progress.htmlAdventure.completedLessons.length + Number(progress.htmlAdventure.bossPassed);
+
+    stage.innerHTML = `
+      <div class="html-adventure">
+        <p class="adventure-kicker">HTML ADVENTURE</p>
+        <h2>HTML-ის დაკარგული სამყარო</h2>
+        <p>გმირს თითოეულ ლოკაციაზე ახალი ცოდნა დააგროვებინე. ჯერ ახსნა, შემდეგ სავარჯიშოები!</p>
+        <p class="adventure-progress">გავლილია ${completedCount} / ${locations.length} ლოკაცია</p>
+        <ol class="adventure-map" aria-label="HTML თავგადასავლის ლოკაციები">
+          ${locations.map((location, index) => {
+            const isBoss = index === HTML_LOCATIONS.length;
+            const isComplete = isBoss
+              ? progress.htmlAdventure.bossPassed
+              : progress.htmlAdventure.completedLessons.includes(index);
+            const isUnlocked = isHtmlLocationUnlocked(index);
+            const isCurrent = !isComplete && index === nextLocation;
+            const state = isComplete ? "დასრულებულია" : isUnlocked ? "ხელმისაწვდომია" : "ჩაკეტილია";
+            const symbol = isComplete ? "✓" : !isUnlocked ? "🔒" : isCurrent ? "🧙" : isBoss ? "★" : String(index + 1);
+            return `
+              <li class="adventure-node${isComplete ? " is-complete" : ""}${isCurrent ? " is-current" : ""}${!isUnlocked ? " is-locked" : ""}">
+                <button type="button" data-html-action="open-location" data-location="${index}" aria-label="ლოკაცია ${index + 1}: ${escapeHtml(location.title)} — ${state}" ${isUnlocked ? "" : "disabled"}>
+                  <span class="adventure-node-icon" aria-hidden="true">${symbol}</span>
+                  <span class="adventure-node-copy">
+                    <strong>${escapeHtml(location.title)}</strong>
+                    <small>${escapeHtml(location.summary)}</small>
+                  </span>
+                </button>
+              </li>
+            `;
+          }).join("")}
+        </ol>
+        <p class="adventure-map-hint">შემდეგი ლოკაცია გაიხსნება სავარჯიშოების დასრულების შემდეგ. ბოს-ტესტზე გაქვს შეუზღუდავი ცდები და მინიშნებები.</p>
+      </div>
+    `;
+    stage.append(progressMessage);
+  }
+
+  function openHtmlLocation(index) {
+    if (!Number.isInteger(index) || index < 0 || index > HTML_LOCATIONS.length || !isHtmlLocationUnlocked(index)) {
+      return;
+    }
+
+    currentLocation = index;
+    currentLocationQuestionIndex = 0;
+    if (index === HTML_LOCATIONS.length) {
+      renderHtmlBossIntro();
+    } else {
+      renderHtmlLesson();
+    }
+  }
+
+  function renderHtmlLesson() {
+    const location = HTML_LOCATIONS[currentLocation];
+    stage.innerHTML = `
+      <div class="html-adventure">
+        <button class="adventure-back" type="button" data-html-action="map">← რუკაზე დაბრუნება</button>
+        <p class="adventure-kicker">ლოკაცია ${currentLocation + 1} / ${HTML_LOCATIONS.length}</p>
+        <h2>${escapeHtml(location.title)}</h2>
+        <p>${escapeHtml(location.explanation)}</p>
+        <pre class="adventure-code"><code>${escapeHtml(location.code)}</code></pre>
+        <p class="adventure-callout">ჯერ გაიაზრე მაგალითი; შემდეგ უპასუხე ${location.questionIndices.length} სავარჯიშოს.</p>
+        <button type="button" data-html-action="start-lesson">სავარჯიშოების დაწყება</button>
+      </div>
+    `;
+    stage.append(progressMessage);
+  }
+
+  function renderHtmlBossIntro() {
+    stage.innerHTML = `
+      <div class="html-adventure">
+        <button class="adventure-back" type="button" data-html-action="map">← რუკაზე დაბრუნება</button>
+        <p class="adventure-kicker">BOSS CHECKPOINT · 05</p>
+        <h2>HTML-ის მცველი</h2>
+        <p>შეაჯამე გავლილი ოთხი ლოკაცია და უპასუხე ხუთ რთულ კითხვას. შეცდომისას მიიღებ მინიშნებას და შეგიძლია თავიდან სცადო.</p>
+        <ul class="adventure-recap">
+          ${HTML_LOCATIONS.map((location) => `<li>${escapeHtml(location.summary)}</li>`).join("")}
+        </ul>
+        <button type="button" data-html-action="start-boss">ბოს-ტესტის დაწყება</button>
+      </div>
+    `;
+    stage.append(progressMessage);
+  }
+
+  function getCurrentHtmlQuestion() {
+    if (currentLocation === HTML_LOCATIONS.length) {
+      return HTML_BOSS_QUESTIONS[currentLocationQuestionIndex];
+    }
+
+    const questionIndex = HTML_LOCATIONS[currentLocation].questionIndices[currentLocationQuestionIndex];
+    return MODULES.html.questions[questionIndex];
+  }
+
+  function getHtmlQuestionCount() {
+    return currentLocation === HTML_LOCATIONS.length
+      ? HTML_BOSS_QUESTIONS.length
+      : HTML_LOCATIONS[currentLocation].questionIndices.length;
+  }
+
+  function renderHtmlQuestion() {
+    const question = getCurrentHtmlQuestion();
+    const questionCount = getHtmlQuestionCount();
+    const isBoss = currentLocation === HTML_LOCATIONS.length;
+    answeredHtmlQuestion = false;
+    stage.innerHTML = `
+      <div class="html-adventure">
+        <button class="adventure-back" type="button" data-html-action="map">← რუკაზე დაბრუნება</button>
+        <p class="adventure-kicker">${isBoss ? "BOSS TEST" : `ლოკაცია ${currentLocation + 1} · სავარჯიშო`}</p>
+        <p class="quiz-progress">კითხვა ${currentLocationQuestionIndex + 1} / ${questionCount}</p>
+        <h2>${escapeHtml(question.prompt)}</h2>
+        <div class="quiz-options">
+          ${question.answers.map((answer, index) => `
+            <button type="button" data-html-answer="${index}">${escapeHtml(answer)}</button>
+          `).join("")}
+        </div>
+        <p class="quiz-feedback" role="status" aria-live="polite"></p>
+        <button type="button" data-html-action="next-question" hidden>
+          ${currentLocationQuestionIndex === questionCount - 1 ? isBoss ? "ტესტის დასრულება" : "ლოკაციის დასრულება" : "შემდეგი კითხვა"}
+        </button>
+      </div>
+    `;
+    stage.append(progressMessage);
+  }
+
+  function completeHtmlLesson() {
+    if (!progress.htmlAdventure.completedLessons.includes(currentLocation)) {
+      progress.htmlAdventure.completedLessons.push(currentLocation);
+      progress.htmlAdventure.completedLessons.sort((first, second) => first - second);
+    }
+
+    const saved = saveProgress();
+    const location = HTML_LOCATIONS[currentLocation];
+    stage.innerHTML = `
+      <div class="html-adventure adventure-complete">
+        <p class="adventure-kicker">ლოკაცია დასრულებულია</p>
+        <h2>${escapeHtml(location.title)} — გავლილია!</h2>
+        <p>${saved ? "კარგად იმუშავე! რუკაზე შემდეგი ლოკაცია გაიხსნა." : "ლოკაცია გავლილია ამ სესიაში, მაგრამ პროგრესის შენახვა ვერ მოხერხდა."}</p>
+        <button type="button" data-html-action="map">რუკაზე დაბრუნება</button>
+      </div>
+    `;
+    stage.append(progressMessage);
+    renderProgress();
+  }
+
+  function completeHtmlBoss() {
+    const wasCompletedBefore = progress.completed.includes("html");
+    progress.htmlAdventure.bossPassed = true;
+    const saved = wasCompletedBefore ? saveProgress() : completeModule("html");
+    const reward = wasCompletedBefore
+      ? "ბოს-ტესტი თავიდან გაიარე; მოდულის XP უკვე მიღებული გქონდა."
+      : saved
+        ? `გამარჯვება! +${XP_PER_MODULE} XP დაემატა.`
+        : "გამარჯვება! XP ამ სესიაში დაემატა, მაგრამ შენახვა ვერ მოხერხდა.";
+
+    stage.innerHTML = `
+      <div class="html-adventure adventure-complete">
+        <p class="adventure-kicker">BOSS DEFEATED</p>
+        <h2>HTML-ის მცველი დამარცხებულია!</h2>
+        <p>${reward}</p>
+        <button type="button" data-html-action="map">რუკაზე დაბრუნება</button>
+      </div>
+    `;
+    stage.append(progressMessage);
+    renderProgress();
+  }
+
   function renderQuizCompletion(moduleId, wasCompletedBefore, saved) {
     const status = wasCompletedBefore
       ? "მოდული თავიდან გაიარე; დამატებითი XP არ გაიცემა."
@@ -325,9 +622,14 @@
     if (!MODULE_IDS.includes(moduleId)) return;
     currentModule = moduleId;
 
-    if (MODULES[moduleId]) {
+    if (moduleId === "html") {
+      renderHtmlMap();
+    } else if (MODULES[moduleId]) {
+      currentLocation = null;
+      currentQuestionIndex = 0;
       renderQuiz(moduleId);
     } else {
+      currentLocation = null;
       renderFlexboxIntro();
     }
 
@@ -366,8 +668,51 @@
   });
 
   stage.addEventListener("click", (event) => {
+    const htmlAnswerButton = event.target.closest("[data-html-answer]");
+    if (htmlAnswerButton && stage.contains(htmlAnswerButton) && currentModule === "html" && !answeredHtmlQuestion) {
+      const question = getCurrentHtmlQuestion();
+      const feedback = stage.querySelector(".quiz-feedback");
+      const answerIndex = Number(htmlAnswerButton.dataset.htmlAnswer);
+
+      if (answerIndex !== question.correctAnswer) {
+        feedback.textContent = `ჯერ არა. ${question.hint}`;
+        return;
+      }
+
+      answeredHtmlQuestion = true;
+      stage.querySelectorAll("[data-html-answer]").forEach((button) => {
+        button.disabled = true;
+      });
+      feedback.textContent = `სწორია! ${question.explanation}`;
+      stage.querySelector('[data-html-action="next-question"]').hidden = false;
+      return;
+    }
+
+    const htmlAction = event.target.closest("[data-html-action]");
+    if (htmlAction && stage.contains(htmlAction)) {
+      const action = htmlAction.dataset.htmlAction;
+      if (action === "map") {
+        renderHtmlMap();
+      } else if (action === "open-location") {
+        openHtmlLocation(Number(htmlAction.dataset.location));
+      } else if (action === "start-lesson" || action === "start-boss") {
+        currentLocationQuestionIndex = 0;
+        renderHtmlQuestion();
+      } else if (action === "next-question" && answeredHtmlQuestion) {
+        if (currentLocationQuestionIndex < getHtmlQuestionCount() - 1) {
+          currentLocationQuestionIndex += 1;
+          renderHtmlQuestion();
+        } else if (currentLocation === HTML_LOCATIONS.length) {
+          completeHtmlBoss();
+        } else {
+          completeHtmlLesson();
+        }
+      }
+      return;
+    }
+
     const answerButton = event.target.closest("[data-answer]");
-    if (answerButton && stage.contains(answerButton) && currentModule in MODULES && !answeredCurrentQuestion) {
+    if (answerButton && stage.contains(answerButton) && currentModule === "selectors" && !answeredCurrentQuestion) {
       const question = MODULES[currentModule].questions[currentQuestionIndex];
       const feedback = stage.querySelector(".quiz-feedback");
       const answerIndex = Number(answerButton.dataset.answer);

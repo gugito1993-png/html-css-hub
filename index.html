@@ -2,13 +2,19 @@
 <html lang="ka">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>HTML / CSS Arcade Hub</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="hub-header">
-      <h1>Arcade Hub</h1>
+      <div class="hub-header-brand">
+        <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-controls="hub-sidebar" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>სწავლა</span>
+        </button>
+        <h1>Arcade Hub</h1>
+      </div>
       <div class="hub-header-tools">
         <form id="nickname-form" class="hub-profile">
           <label for="nickname-input">Nickname</label>
@@ -19,23 +25,27 @@
         <div class="hub-stats">
           <span>Player: <strong id="nickname-value">Player</strong></span>
           <span>XP: <strong id="xp-value">0</strong></span>
-          <button id="reset-progress" type="button">Reset</button>
+          <button id="admin-access" type="button">ადმინი</button>
         </div>
       </div>
     </header>
 
     <main class="hub-layout">
-      <aside class="hub-nav">
-        <button data-module="html" type="button">HTML Adventure</button>
-        <button data-module="selectors" type="button">CSS Selectors</button>
-        <button data-module="flexbox" type="button">Flexbox Arena</button>
+      <aside id="hub-sidebar" class="hub-nav hub-sidebar" aria-label="სასწავლო ნავიგაცია">
+        <nav id="sidebar-navigation" class="sidebar-navigation" aria-label="თავები და დონეები"></nav>
       </aside>
+      <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="მენიუს დახურვა" hidden></button>
 
       <section id="stage" class="hub-stage">
         <h2>აირჩიე მოდული დასაწყებად</h2>
       </section>
     </main>
 
+    <script src="data/html-curriculum-batch1.js" defer></script>
+    <script src="engine/scoring.js" defer></script>
+    <script src="engine/validators.js" defer></script>
+    <script src="engine/admin-auth.js" defer></script>
+    <script src="engine/question-edits.js" defer></script>
     <script src="hub.js" defer></script>
     <script src="flex-game.js" defer></script>
   </body>

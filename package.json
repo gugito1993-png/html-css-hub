@@ -1,0 +1,26 @@
+﻿{
+    "name":  "html-css-hub",
+    "version":  "1.0.0",
+    "description":  "",
+    "main":  "main.js",
+    "scripts":  {
+                    "test":  "node --test",
+                    "start":  "electron ."
+                },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/gugito1993-png/html-css-hub.git"
+                   },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "bugs":  {
+                 "url":  "https://github.com/gugito1993-png/html-css-hub/issues"
+             },
+    "homepage":  "https://github.com/gugito1993-png/html-css-hub#readme",
+    "devDependencies":  {
+                            "electron":  "^45.8.2"
+                        }
+}

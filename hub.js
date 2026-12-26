@@ -5,7 +5,7 @@
   const QUESTION_EDITS_KEY = "html-css-arcade-question-edits";
   const XP_PER_MODULE = 50;
   const LEGACY_HTML_LOCATION_COUNT = 5;
-  const MODULE_IDS = ["html", "selectors", "flexbox"];
+  const MODULE_IDS = ["html", "selectors", "flexbox", "git"];
   const MODULES = {
     selectors: {
       title: "CSS Selectors",
@@ -97,6 +97,127 @@
     throw new Error("Arcade Hub curriculum or engine scripts failed to load.");
   }
 
+  MODULES.git = {
+    title: "Git & GitHub",
+    description: "ვერსიების კონტროლი და კოდის გაზიარება GitHub-ზე — სრული კონსპექტი.",
+    lessons: [
+      {
+        id: "git-what",
+        title: "Git და GitHub — განსხვავება",
+        kicker: "გაცნობა",
+        theory: [
+          "Git — ვერსიების კონტროლის სისტემაა. Git-ის დახმარებით შეგვიძლია: შევინახოთ ცვლილებები; ვნახოთ ისტორია; გავიგოთ, ვინ და როდის შეასრულა ცვლილება; დავუბრუნდეთ წინა ვერსიებს; ვიმუშაოთ სხვა პროგრამისტებთან ერთად.",
+          "GitHub — ონლაინ პლატფორმაა Git რეპოზიტორების შენახვისა და გაზიარებისთვის. Git და GitHub ერთი და იგივე არ არის. Git-ის გამოყენება ინტერნეტის გარეშეც შეგვიძლია.",
+          "Repository (რეპოზიტორი) — სივრცეა, სადაც ინახება პროექტის ფაილები და ცვლილებების ისტორია. Local Repository — ჩვენს კომპიუტერში. Remote Repository — დისტანციური, მაგ. GitHub-ზე.",
+        ],
+        example: "# Git-ის ვერსიის შემოწმება\ngit --version\n\n# ავტორის კონფიგურაცია\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"your@email.com\"\n\n# პარამეტრების ნახვა\ngit config --list",
+        quiz: [
+          { type: "mcq", prompt: "Git და GitHub ერთი და იგივეა?", answers: ["დიახ, ორივე ერთი პროდუქტია", "არა — Git ვერსიების კონტროლის სისტემაა, GitHub კი ონლაინ პლატფორმა", "GitHub Git-ის ახალი ვერსიაა"], correctAnswer: 1, hint: "Git ოფლაინ მუშაობს, GitHub — ონლაინ.", explanation: "Git ვერსიების კონტროლის სისტემაა, GitHub კი ონლაინ სერვისი Git რეპოზიტორებისთვის." },
+          { type: "mcq", prompt: "Local Repository სად ინახება?", answers: ["GitHub-ის სერვერებზე", "ჩვენს კომპიუტერში", "ღრუბელში ავტომატურად"], correctAnswer: 1, hint: "Local — ლოკალური, ადგილობრივი.", explanation: "Local Repository ჩვენს კომპიუტერშია. Remote Repository კი დისტანციური სერვერზე, მაგ. GitHub-ზე." },
+          { type: "mcq", prompt: "Git-ის გამოყენება ინტერნეტის გარეშე შეიძლება?", answers: ["არა, სავალდებულოა ინტერნეტი", "დიახ, ლოკალურად შეიძლება", "მხოლოდ GitHub-ზე რეგისტრაციის შემდეგ"], correctAnswer: 1, hint: "Git ლოკალური სისტემაა.", explanation: "Git-ი ოფლაინ მუშაობს. GitHub-ი სჭირდება მხოლოდ კოდის გაზიარებისთვის." },
+        ],
+      },
+      {
+        id: "git-terminal",
+        title: "ტერმინალი და ბრძანებები",
+        kicker: "ტერმინალი",
+        theory: [
+          "ტერმინალი — გარემოა, სადაც კომპიუტერს ტექსტური ბრძანებებით ვაძლევთ დავალებებს. Windows-ზე გამოიყენება Git Bash, macOS-ზე — Terminal.",
+          "ძირითადი ნავიგაციის ბრძანებები: ls — ფაილების სია; cd folder-name — საქაღალდეში გადასვლა; cd .. — ერთი დონით უკან; clear — ეკრანის გასუფთავება.",
+          "სასარგებლო კლავიშები: Enter — ბრძანების შესრულება; Tab — ავტომატური შევსება; ზედა ისარი — წინა ბრძანება; Ctrl+C — პროცესის შეწყვეტა; Q — Git log-იდან გამოსვლა.",
+          "ფაილების სახელები: სასურველია ინგლისური პატარა ასოები და დეფისი სიტყვების გამოყოფისთვის. მაგ. about-me.txt და არა About Me.txt. სახელში გამოტოვების შემთხვევაში გამოიყენე ბრჭყალები: git add \"About Me.txt\"",
+        ],
+        example: "# ფაილების ნახვა\nls\n\n# დამალული ფაილების ჩათვლით\nls -a\n\n# საქაღალდეში გადასვლა\ncd my-project\n\n# ერთი დონით უკან\ncd ..\n\n# ეკრანის გასუფთავება\nclear",
+        quiz: [
+          { type: "mcq", prompt: "ls ბრძანება რას აკეთებს?", answers: ["ახალ საქაღალდეს ქმნის", "მიმდინარე საქაღალდის ფაილებს ჩამოთვლის", "ტერმინალს ხურავს"], correctAnswer: 1, hint: "ls — list.", explanation: "ls მიმდინარე საქაღალდეში არსებული ფაილებისა და საქაღალდეების სიას გვიჩვენებს." },
+          { type: "mcq", prompt: "cd .. რას ნიშნავს?", answers: ["მიმდინარე საქაღალდის წაშლა", "ერთი დონით უკან დაბრუნება", "ახალ საქაღალდეში გადასვლა"], correctAnswer: 1, hint: ".. — მშობელი საქაღალდე.", explanation: "cd .. ერთი დონით ზემოთ, მშობელ საქაღალდეში გადადის." },
+          { type: "mcq", prompt: "Tab კლავიში ტერმინალში რისთვის გამოიყენება?", answers: ["ბრძანების გაუქმებისთვის", "სახელის ან ბრძანების ავტომატური შევსებისთვის", "ახალი ფაილის შესაქმნელად"], correctAnswer: 1, hint: "Tab — autocomplete.", explanation: "Tab კლავიში ავტომატურად ავსებს ფაილის სახელს ან ბრძანებას." },
+        ],
+      },
+      {
+        id: "git-init-status",
+        title: "git init და git status",
+        kicker: "დაწყება",
+        theory: [
+          "git init — ქმნის ლოკალურ Git რეპოზიტორს მიმდინარე საქაღალდეში. იქმნება დამალული .git საქაღალდე, სადაც Git ინახავს ისტორიას. .git საქაღალდეს ხელით არ ვშლით და არ ვცვლით.",
+          "git status — გვიჩვენებს: რომელი ფაილებია ახალი (Untracked); რომელი შეიცვალა (Modified); რომელი მზადაა Commit-ისთვის (Staged); გვაქვს თუ არა შეუნახავი ცვლილებები.",
+          "ფაილების მდგომარეობები: Untracked — ახალი, Git ჯერ არ აკონტროლებს; Modified — შეცვლილი; Staged — Commit-ისთვის მომზადებული; Committed — ისტორიაში შენახული; Ignored — .gitignore-ით უგულებელყოფილი.",
+        ],
+        example: "# ახალი რეპოზიტორის შექმნა\ngit init\n\n# მდგომარეობის შემოწმება\ngit status\n\n# .git საქაღალდის ნახვა (დამალული)\nls -a",
+        quiz: [
+          { type: "mcq", prompt: "git init-ის შემდეგ რა იქმნება?", answers: ["README.md ფაილი", "დამალული .git საქაღალდე", "GitHub-ზე ახალი რეპოზიტორი"], correctAnswer: 1, hint: ".git — დამალული საქაღალდეა.", explanation: "git init ქმნის .git საქაღალდეს, სადაც Git ინახავს ყველა ისტორიასა და პარამეტრს." },
+          { type: "mcq", prompt: "Untracked ფაილი ნიშნავს...", answers: ["ფაილი წაშლილია", "ახალი ფაილია, Git ჯერ არ აკონტროლებს", "ფაილი უკვე Commit-შია"], correctAnswer: 1, hint: "Untracked — Git-ს ჯერ არ ეხება.", explanation: "Untracked ნიშნავს, რომ ეს ახალი ფაილია და Git ჯერ არ ინახავს მის ცვლილებებს." },
+          { type: "mcq", prompt: ".git საქაღალდე ხელით უნდა წავშალო?", answers: ["დიახ, ყოველი commit-ის შემდეგ", "არა, Git-ი მას თავად მართავს", "დიახ, push-ის წინ"], correctAnswer: 1, hint: ".git — Git-ის სისტემური საქაღალდეა.", explanation: ".git საქაღალდეს არასოდეს ვშლით ხელით — Git ინახავს მასში მთელ ისტორიას." },
+        ],
+      },
+      {
+        id: "git-add-ignore",
+        title: "git add და .gitignore",
+        kicker: "Staging Area",
+        theory: [
+          "git add about-me.txt — კონკრეტული ფაილის ცვლილებებს ამზადებს Commit-ისთვის. git add . — მიმდინარე საქაღალდეში ყველა ცვლილებას ამატებს Staging Area-ში.",
+          "git add არ ქმნის Commit-ს და არ ტვირთავს ფაილებს GitHub-ზე. თუ git add-ის შემდეგ ფაილს კიდევ შევცვლით, ბრძანება ხელახლა უნდა შევასრულოთ.",
+          ".gitignore — სპეციალური ფაილია, სადაც ვუთითებთ რომელი ფაილები უნდა უგულებელყოს Git-მა. private.txt — კონკრეტული ფაილი; temp/ — საქაღალდე; *.log — ყველა .log ფაილი. .gitignore ფაილებს კომპიუტერიდან არ შლის.",
+        ],
+        example: "# კონკრეტული ფაილის დამატება\ngit add about-me.txt\n\n# ყველა ცვლილების დამატება\ngit add .\n\n# .gitignore ფაილის შინაარსი\nprivate.txt\ntemp/\n*.log\n\n# სახელში გამოტოვებით\ngit add \"About Me.txt\"",
+        quiz: [
+          { type: "mcq", prompt: "git add . რას აკეთებს?", answers: ["პირდაპირ Commit-ს ქმნის", "ყველა ცვლილებას Staging Area-ში ამატებს", "ფაილებს GitHub-ზე ტვირთავს"], correctAnswer: 1, hint: "add — staging, commit ჯერ არ ხდება.", explanation: "git add . ყველა ცვლილებას Staging Area-ში ამატებს — Commit-ი ჯერ არ ხდება." },
+          { type: "mcq", prompt: ".gitignore ფაილებს კომპიუტერიდან შლის?", answers: ["დიახ, ყველა მითითებულ ფაილს შლის", "არა, მხოლოდ Git-ს ეუბნება, რომ ეს ფაილები უგულებელყოს", "დიახ, მაგრამ მხოლოდ .log ფაილებს"], correctAnswer: 1, hint: "ignore — უგულებელყოფა, წაშლა არ არის.", explanation: ".gitignore მხოლოდ Git-ს ეუბნება, რომ ამ ფაილებს არ მიაქციოს ყურადღება. ფაილები კომპიუტერში რჩება." },
+          { type: "mcq", prompt: "*.log .gitignore-ში რას ნიშნავს?", answers: ["მხოლოდ log.txt ფაილის იგნორირება", "ყველა .log გაფართოების ფაილის იგნორირება", "log/ საქაღალდის იგნორირება"], correctAnswer: 1, hint: "* — ნებისმიერი სახელი.", explanation: "*.log — ყველა ფაილს, რომლის სახელი .log-ით მთავრდება, Git უგულებელყოფს." },
+        ],
+      },
+      {
+        id: "git-commit-log",
+        title: "git commit და git log",
+        kicker: "ისტორია",
+        theory: [
+          "git commit -m \"Initial commit\" — Staging Area-ში მომზადებული ცვლილებების პროექტის ისტორიაში შენახვა. git — პროგრამა; commit — შენახვა; -m — message; \"Initial commit\" — შეტყობინება.",
+          "Commit-ის შეტყობინება სწორად: კარგია — Add about me file, Create homepage, Fix spelling mistake, Update personal information. ცუდია — 123, test, new, fix, update. შეტყობინება უნდა აღწერდეს შესრულებულ ცვლილებას.",
+          "git log — Commit-ების სრულ ისტორიას გვიჩვენებს: Commit ID, Author, Date, Message. git log --oneline — მოკლე ფორმით. ისტორიაში სანახავი რეჟიმიდან გამოსასვლელად დააჭირე Q.",
+        ],
+        example: "# Commit-ის შექმნა\ngit commit -m \"Add homepage\"\n\n# სრული ისტორია\ngit log\n\n# მოკლე ისტორია\ngit log --oneline\n\n# ისტორიიდან გამოსვლა\n# Q კლავიში",
+        quiz: [
+          { type: "mcq", prompt: "კარგი commit message რომელია?", answers: ["update", "123", "Add navigation menu"], correctAnswer: 2, hint: "შეტყობინება უნდა აღწერდეს ცვლილებას.", explanation: "\"Add navigation menu\" — კარგია, რადგან ზუსტად ხსნის რა დაემატა. \"update\" ან \"123\" არაინფორმაციულია." },
+          { type: "mcq", prompt: "git log --oneline რას გვიჩვენებს?", answers: ["მხოლოდ ბოლო commit-ს", "Commit-ების ისტორიას მოკლე ფორმით", "ფაილების სიას"], correctAnswer: 1, hint: "--oneline — ერთ ხაზად.", explanation: "git log --oneline ყველა commit-ს ერთ ხაზად გვიჩვენებს — ID და message." },
+          { type: "mcq", prompt: "git log-ის სანახავი რეჟიმიდან გამოსვლა როგორ ხდება?", answers: ["Ctrl+C", "Escape", "Q კლავიში"], correctAnswer: 2, hint: "Q — quit.", explanation: "Git log-ის სანახავი რეჟიმიდან გამოსასვლელად Q კლავიშს ვაჭერთ." },
+        ],
+      },
+      {
+        id: "git-remote-push",
+        title: "GitHub-ზე ატვირთვა",
+        kicker: "Remote & Push",
+        theory: [
+          "სამუშაო გარემოს სამი დონე: Working Directory (ვქმნით, ვცვლით ფაილებს) → git add → Staging Area → git commit → Local Repository → git push → GitHub.",
+          "git remote add origin URL — ლოკალურ რეპოზიტორს GitHub-ის URL-ს უკავშირებს. git remote -v — კავშირის შემოწმება. git remote set-url origin URL — URL-ის შეცვლა.",
+          "git branch -M main — მიმდინარე განშტოების სახელის main-ად შეცვლა. git push -u origin main — პირველი ატვირთვა GitHub-ზე, კავშირის დამახსოვრება. git push — შემდგომი ატვირთვები.",
+        ],
+        example: "# GitHub-თან კავშირი\ngit remote add origin https://github.com/user/repo.git\n\n# კავშირის შემოწმება\ngit remote -v\n\n# განშტოების სახელი\ngit branch -M main\n\n# პირველი ატვირთვა\ngit push -u origin main\n\n# შემდგომი ატვირთვები\ngit push",
+        quiz: [
+          { type: "mcq", prompt: "git push -u origin main რას ნიშნავს?", answers: ["GitHub-იდან კოდის ჩამოტვირთვას", "პირველ ატვირთვას და upstream კავშირის დამახსოვრებას", "ახალი რეპოზიტორის შექმნას GitHub-ზე"], correctAnswer: 1, hint: "-u — upstream, პირველი push.", explanation: "git push -u origin main — პირველი ატვირთვაა. -u flag ინახავს კავშირს, შემდეგ უბრალოდ git push გამოვიყენებთ." },
+          { type: "mcq", prompt: "git remote -v რისთვის გამოიყენება?", answers: ["ახალი remote-ის დასამატებლად", "დაკავშირებული GitHub-ის URL-ის შესამოწმებლად", "remote-ის წასაშლელად"], correctAnswer: 1, hint: "-v — verbose, დეტალები.", explanation: "git remote -v გვიჩვენებს, რომელ GitHub URL-სთანაა დაკავშირებული ჩვენი რეპოზიტორი." },
+          { type: "mcq", prompt: "სწორი მიმდევრობა GitHub-ზე ასატვირთად:", answers: ["git push → git commit → git add", "git add → git commit → git push", "git commit → git add → git init"], correctAnswer: 1, hint: "ჯერ მოამზადე, შემდეგ შეინახე, ბოლოს ატვირთე.", explanation: "სწორი თანმიმდევრობა: git add (staging) → git commit (ლოკალური შენახვა) → git push (GitHub-ზე ატვირთვა)." },
+        ],
+      },
+      {
+        id: "git-errors",
+        title: "გავრცელებული შეცდომები",
+        kicker: "შეცდომები",
+        theory: [
+          "fatal: not a git repository — არასწორ საქაღალდეში ვიმყოფებით ან git init არ გაგვიშვია.",
+          "Author identity unknown — Git-ში ავტორის სახელი და ელფოსტა არ არის მითითებული. გამოსწორება: git config --global user.name და git config --global user.email.",
+          "remote origin already exists — origin უკვე დამატებულია. შეამოწმე: git remote -v. შეცვლა: git remote set-url origin URL.",
+          "src refspec main does not match any — ჯერ არ გვაქვს Commit, ან განშტოებას სხვა სახელი აქვს. შეცდომის შემთხვევაში ყველა ბრძანების თავიდან შესრულება საჭირო არ არის — ჯერ წავიკითხოთ შეტყობინება.",
+        ],
+        example: "# შეცდომა: Author identity unknown\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"your@email.com\"\n\n# შეცდომა: remote origin already exists\ngit remote -v\ngit remote set-url origin https://github.com/user/repo.git\n\n# შეცდომა: not a git repository\n# გადავიდეთ სწორ საქაღალდეში:\ncd my-project\ngit init",
+        quiz: [
+          { type: "mcq", prompt: "\"fatal: not a git repository\" შეცდომა რას ნიშნავს?", answers: ["GitHub-ზე კავშირი გაწყდა", "არასწორ საქაღალდეში ვართ ან git init არ გაგვიშვია", "ფაილი დაზიანებულია"], correctAnswer: 1, hint: "not a git repository — Git-ის საცავი არ არის.", explanation: "ეს შეცდომა ნიშნავს, რომ მიმდინარე საქაღალდეში .git საქაღალდე არ არის — ან cd-ით სწორ ადგილას გადავიდეთ, ან git init გავუშვათ." },
+          { type: "mcq", prompt: "\"remote origin already exists\" შეცდომის გამოსწორება?", answers: ["git init-ის ხელახლა გაშვება", "git remote set-url origin URL-ის გამოყენება", "ყველა ფაილის წაშლა და თავიდან დაწყება"], correctAnswer: 1, hint: "set-url — URL-ის განახლება.", explanation: "git remote set-url origin URL ახლა URL-ს ცვლის origin-ისთვის, ახლის დამატებას კი არ ცდილობს." },
+          { type: "mcq", prompt: "შეცდომის დანახვისას პირველ რიგში რა უნდა გავაკეთოთ?", answers: ["ყველა ბრძანება თავიდან გავუშვათ", "შეტყობინება წავიკითხოთ და მიზეზი გავიგოთ", "კომპიუტერი გადავტვირთოთ"], correctAnswer: 1, hint: "შეცდომის შეტყობინება სასარგებლო ინფორმაციას შეიცავს.", explanation: "შეცდომის შეტყობინება ყოველთვის წავიკითხოთ — ის გვეუბნება, სად და რა მოხდა." },
+        ],
+      },
+    ],
+  };
+
   const questionEntries = collectEditableQuestions();
   const originalQuestions = new Map(
     questionEntries.map((entry) => [entry.key, cloneQuestion(entry.question)]),
@@ -138,6 +259,10 @@
   let selectorQuestionIndex = 0;
   let selectorQuestionAnswered = false;
   let audioContext = null;
+  let expandedTopics = new Set([topics[0]?.id]);
+  let gitLessonIndex = 0;
+  let gitQuestionIndex = 0;
+  let gitQuestionAnswered = false;
 
   progressMessage.className = "storage-feedback";
   progressMessage.setAttribute("role", "status");
@@ -528,6 +653,7 @@
       const courseState = getCourseState(topic);
       const activeTopic = currentModule === "html" && currentTopic.id === topic.id;
       const chapterTitle = `თავი ${String(chapterIndex + 1).padStart(2, "0")} · ${topic.chapter}`;
+      const isExpanded = expandedTopics.has(topic.id);
       const levelItems = topic.levels.map((level, levelIndex) => {
         const passed = courseState.passedLevels.includes(levelIndex);
         const unlocked = isLevelUnlocked(topic, courseState, levelIndex);
@@ -550,21 +676,27 @@
       return `
         <section class="sidebar-chapter">
           <p class="sidebar-section-title">${escapeHtml(chapterTitle)}</p>
-          <button class="sidebar-link sidebar-topic${activeTopic && currentScreen === "dashboard" ? " is-active" : ""}" type="button"
-            data-nav-action="topic" data-topic="${escapeHtml(topic.id)}"
-            aria-current="${activeTopic && currentScreen === "dashboard" ? "page" : "false"}">
-            <strong>${escapeHtml(topic.title)}</strong>
-            <small>${escapeHtml(topic.summary)}</small>
+          <button class="sidebar-link sidebar-topic sidebar-topic-toggle${activeTopic && currentScreen === "dashboard" ? " is-active" : ""}" type="button"
+            data-nav-action="topic-toggle" data-topic="${escapeHtml(topic.id)}"
+            aria-current="${activeTopic && currentScreen === "dashboard" ? "page" : "false"}"
+            aria-expanded="${isExpanded}">
+            <span class="sidebar-topic-label">
+              <strong>${escapeHtml(topic.title)}</strong>
+              <small>${escapeHtml(topic.summary)}</small>
+            </span>
+            <span class="sidebar-toggle-arrow" aria-hidden="true">${isExpanded ? "▲" : "▼"}</span>
           </button>
-          <ol class="sidebar-level-list">${levelItems}</ol>
-          ${topic.chapterTest ? `
-            <button class="sidebar-link sidebar-chapter-test${chapterCurrent ? " is-active" : ""}" type="button"
-              data-nav-action="chapter" data-topic="${escapeHtml(topic.id)}"
-              aria-current="${chapterCurrent ? "page" : "false"}" ${chapterReady ? "" : "disabled"}>
-              <span>თავის შემაჯამებელი ტესტი</span>
-              <small>${courseState.chapterPassed ? `რეკორდი ${courseState.chapterBestScore}%` : chapterReady ? "შემდეგი ჩექპოინტი" : "მე-4 დონემდე ჩაკეტილია"}</small>
-            </button>
-          ` : ""}
+          <div class="sidebar-topic-body${isExpanded ? "" : " is-collapsed"}">
+            <ol class="sidebar-level-list">${levelItems}</ol>
+            ${topic.chapterTest ? `
+              <button class="sidebar-link sidebar-chapter-test${chapterCurrent ? " is-active" : ""}" type="button"
+                data-nav-action="chapter" data-topic="${escapeHtml(topic.id)}"
+                aria-current="${chapterCurrent ? "page" : "false"}" ${chapterReady ? "" : "disabled"}>
+                <span>თავის შემაჯამებელი ტესტი</span>
+                <small>${courseState.chapterPassed ? `რეკორდი ${courseState.chapterBestScore}%` : chapterReady ? "შემდეგი ჩექპოინტი" : "მე-4 დონემდე ჩაკეტილია"}</small>
+              </button>
+            ` : ""}
+          </div>
         </section>
       `;
     }).join("");
@@ -591,6 +723,8 @@
             data-nav-action="module" data-module="selectors" aria-current="${currentModule === "selectors" ? "page" : "false"}">CSS Selectors</button>
           <button class="sidebar-link${currentModule === "flexbox" ? " is-active" : ""}" type="button"
             data-nav-action="module" data-module="flexbox" aria-current="${currentModule === "flexbox" ? "page" : "false"}">Flexbox Arena</button>
+          <button class="sidebar-link${currentModule === "git" ? " is-active" : ""}" type="button"
+            data-nav-action="module" data-module="git" aria-current="${currentModule === "git" ? "page" : "false"}">Git & GitHub</button>
         </section>
       </nav>
       <fieldset class="sidebar-settings">
@@ -734,6 +868,7 @@
     const videoMarkup = navigator.onLine
       ? `<a class="video-link" href="${escapeHtml(getLevelVideoUrl(currentTopic, level))}" target="_blank" rel="noopener noreferrer">ვიდეო-მინიშნების გახსნა გარე ბრაუზერში ↗</a>`
       : '<p class="offline-note" role="status">ვიდეო ოფლაინ რეჟიმში მიუწვდომელია; თეორია, მაგალითი და სავარჯიშოები აპში სრულად მუშაობს.</p>';
+    const theorySections = Array.isArray(level.theory) ? level.theory : [level.theory];
 
     currentScreen = "theory";
     stage.innerHTML = `
@@ -741,7 +876,7 @@
         <button class="text-button course-back" type="button" data-action="dashboard">← თემის მიმოხილვაზე დაბრუნება</button>
         <p class="course-kicker">${escapeHtml(currentTopic.chapter)} · ლეველი ${currentLevelIndex + 1} / ${currentTopic.levels.length}</p>
         <h2>${escapeHtml(level.title)}</h2>
-        <p>${escapeHtml(level.theory)}</p>
+        ${theorySections.map((section) => `<p>${escapeHtml(section)}</p>`).join("")}
         <pre class="adventure-code"><code>${escapeHtml(level.example)}</code></pre>
         <section class="video-card">
           <div><strong>სურვილისამებრ ვიდეო-მინიშნება</strong><p>ვიდეო დამატებითია; სასწავლო მასალა და პრაქტიკული დავალება ინტერნეტის გარეშეც ხელმისაწვდომია.</p></div>
@@ -1146,6 +1281,73 @@
     appendProgressMessage();
   }
 
+  function renderGitMenu() {
+    currentScreen = "git-menu";
+    stage.innerHTML = `
+      <div class="course-screen screen-enter">
+        <p class="course-kicker">სხვა არენა</p>
+        <h2>Git &amp; GitHub</h2>
+        <p class="course-introduction">ვერსიების კონტროლი და კოდის გაზიარება GitHub-ზე.</p>
+        <div class="git-lesson-list">
+          ${MODULES.git.lessons.map((lesson, index) => `
+            <button class="git-lesson-card" type="button" data-git-lesson="${index}">
+              <span class="git-lesson-num">${String(index + 1).padStart(2, "0")}</span>
+              <span class="git-lesson-info">
+                <span class="course-kicker">${escapeHtml(lesson.kicker)}</span>
+                <strong>${escapeHtml(lesson.title)}</strong>
+              </span>
+              <span class="git-lesson-arrow" aria-hidden="true">→</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+    appendProgressMessage();
+  }
+
+  function renderGitLesson() {
+    const lesson = MODULES.git.lessons[gitLessonIndex];
+    currentScreen = "git-lesson";
+    gitQuestionIndex = 0;
+    gitQuestionAnswered = false;
+    const theorySections = Array.isArray(lesson.theory) ? lesson.theory : [lesson.theory];
+    stage.innerHTML = `
+      <div class="course-screen screen-enter">
+        <button class="text-button course-back" type="button" data-action="git-menu">← Git &amp; GitHub მენიუ</button>
+        <p class="course-kicker">Git &amp; GitHub · ${escapeHtml(lesson.kicker)}</p>
+        <h2>${escapeHtml(lesson.title)}</h2>
+        ${theorySections.map((section) => `<p>${escapeHtml(section)}</p>`).join("")}
+        <pre class="adventure-code"><code>${escapeHtml(lesson.example)}</code></pre>
+        <button type="button" data-action="start-git-quiz">ტესტის დაწყება →</button>
+      </div>
+    `;
+    appendProgressMessage();
+  }
+
+  function renderGitQuestion() {
+    const lesson = MODULES.git.lessons[gitLessonIndex];
+    const question = lesson.quiz[gitQuestionIndex];
+    currentScreen = "git-quiz";
+    gitQuestionAnswered = false;
+    stage.innerHTML = `
+      <div class="course-screen screen-enter">
+        <button class="text-button course-back" type="button" data-action="git-lesson-back">← გაკვეთილზე დაბრუნება</button>
+        <p class="course-kicker">Git &amp; GitHub · ${escapeHtml(lesson.title)} · კითხვა ${gitQuestionIndex + 1} / ${lesson.quiz.length}</p>
+        <h2>${escapeHtml(question.prompt)}</h2>
+        <div class="quiz-options">
+          ${question.answers.map((answer, index) => `
+            <button type="button" data-git-answer="${index}">${escapeHtml(answer)}</button>
+          `).join("")}
+        </div>
+        <p class="quiz-feedback" role="status" aria-live="polite"></p>
+        <button class="quiz-next" type="button" data-action="next-git-question" hidden>
+          ${gitQuestionIndex === lesson.quiz.length - 1 ? "გაკვეთილის დასრულება" : "შემდეგი კითხვა"}
+        </button>
+      </div>
+    `;
+    appendProgressMessage();
+  }
+
   function renderFlexboxIntro() {
     stage.innerHTML = `
       <div class="course-screen screen-enter">
@@ -1187,6 +1389,13 @@
 
     if (moduleId === "html") {
       renderDashboard(currentTopic);
+    } else if (moduleId === "git") {
+      currentScreen = "git-menu";
+      gitLessonIndex = 0;
+      gitQuestionIndex = 0;
+      gitQuestionAnswered = false;
+      renderSidebar();
+      renderGitMenu();
     } else if (MODULES[moduleId]) {
       currentScreen = "selectors-quiz";
       selectorQuestionIndex = 0;
@@ -1508,7 +1717,24 @@
   }
 
   function handleSidebarAction(button) {
-    if (button.dataset.navAction === "topic") {
+    if (button.dataset.navAction === "topic-toggle") {
+      const topicId = button.dataset.topic;
+      const topic = topics.find((entry) => entry.id === topicId);
+      if (!topic) return;
+      if (expandedTopics.has(topicId)) {
+        expandedTopics.delete(topicId);
+      } else {
+        expandedTopics.add(topicId);
+      }
+      if (currentModule !== "html" || currentTopic.id !== topicId) {
+        currentTopic = topic;
+        currentModule = "html";
+        currentLevelIndex = null;
+        renderDashboard(topic);
+      } else {
+        renderSidebar();
+      }
+    } else if (button.dataset.navAction === "topic") {
       selectTopic(button.dataset.topic);
     } else if (button.dataset.navAction === "level") {
       const topic = topics.find((entry) => entry.id === button.dataset.topic);
@@ -1623,6 +1849,30 @@
       return;
     }
 
+    const gitLessonButton = event.target.closest("[data-git-lesson]");
+    if (gitLessonButton && stage.contains(gitLessonButton)) {
+      gitLessonIndex = Number(gitLessonButton.dataset.gitLesson);
+      renderGitLesson();
+      return;
+    }
+
+    const gitAnswer = event.target.closest("[data-git-answer]");
+    if (gitAnswer && stage.contains(gitAnswer) && currentScreen === "git-quiz" && !gitQuestionAnswered) {
+      const question = MODULES.git.lessons[gitLessonIndex].quiz[gitQuestionIndex];
+      const answerIndex = Number(gitAnswer.dataset.gitAnswer);
+      if (answerIndex !== question.correctAnswer) {
+        showFeedback(".quiz-feedback", `ჯერ არა. ${question.hint}`, "incorrect");
+        playEffect("incorrect");
+        return;
+      }
+      gitQuestionAnswered = true;
+      stage.querySelectorAll("[data-git-answer]").forEach((btn) => { btn.disabled = true; });
+      showFeedback(".quiz-feedback", `სწორია! ${question.explanation}`, "correct");
+      stage.querySelector('[data-action="next-git-question"]').hidden = false;
+      playEffect("correct");
+      return;
+    }
+
     const actionButton = event.target.closest("[data-action]");
     if (!actionButton || !stage.contains(actionButton)) return;
     const action = actionButton.dataset.action;
@@ -1686,6 +1936,41 @@
     } else if (action === "replay-quiz") {
       selectorQuestionIndex = 0;
       renderQuiz("selectors");
+    } else if (action === "git-menu") {
+      currentScreen = "git-menu";
+      renderSidebar();
+      renderGitMenu();
+    } else if (action === "start-git-quiz") {
+      gitQuestionIndex = 0;
+      gitQuestionAnswered = false;
+      renderGitQuestion();
+    } else if (action === "git-lesson-back") {
+      renderGitLesson();
+    } else if (action === "next-git-question") {
+      const lesson = MODULES.git.lessons[gitLessonIndex];
+      if (gitQuestionIndex < lesson.quiz.length - 1) {
+        gitQuestionIndex += 1;
+        renderGitQuestion();
+      } else {
+        const isLast = gitLessonIndex === MODULES.git.lessons.length - 1;
+        stage.innerHTML = `
+          <div class="course-screen screen-enter">
+            <p class="course-kicker">Git &amp; GitHub · ${escapeHtml(lesson.kicker)}</p>
+            <h2>${escapeHtml(lesson.title)} — დასრულებულია! ✓</h2>
+            <p>გაკვეთილი წარმატებით გაიარე.</p>
+            <div class="next-step-actions">
+              ${isLast ? "" : `<button type="button" data-action="next-git-lesson">შემდეგი გაკვეთილი →</button>`}
+              <button class="${isLast ? "" : "secondary-button"}" type="button" data-action="git-menu">← Git მენიუ</button>
+            </div>
+            ${isLast ? `<p class="quiz-feedback is-correct" style="margin-top:8px">Git &amp; GitHub კურსი სრულად გაიარე! 🎉</p>` : ""}
+          </div>
+        `;
+        appendProgressMessage();
+        playEffect("badge");
+      }
+    } else if (action === "next-git-lesson") {
+      gitLessonIndex += 1;
+      renderGitLesson();
     } else if (action === "start-flex-game") {
       window.dispatchEvent(new CustomEvent("arcade:flexbox-start"));
       const feedback = stage.querySelector(".quiz-feedback");
